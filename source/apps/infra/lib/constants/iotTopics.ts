@@ -32,3 +32,5 @@ export const iotCountdownTopicFilter = (namespace: string) => `${iotTopicPrefix(
 export const iotDeviceTopicPrefix = (namespace: string) => `${iotTopicRoot(namespace)}/device`;
 
 export const iotTimerTopicPrefix = (namespace: string) => `${iotTopicRoot(namespace)}/timer`;
+/** Car-log topic family: `deepracer/{ns}/carlogs` — cloud→browser push of fetch-job and asset changes. */
+export const iotCarLogTopicPrefix = (namespace: string) => `${iotTopicRoot(namespace)}/carlogs`;
