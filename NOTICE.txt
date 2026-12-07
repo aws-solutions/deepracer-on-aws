@@ -575,6 +575,10 @@ This software includes third party software subject to the following copyrights:
 @rspack/binding-darwin-x64 under the MIT license.
 @rspack/binding-linux-arm64-gnu under the MIT license.
 @rspack/binding-linux-arm64-musl under the MIT license.
+@rspack/binding-linux-ppc64-gnu under the MIT license.
+@rspack/binding-linux-riscv64-gnu under the MIT license.
+@rspack/binding-linux-riscv64-musl under the MIT license.
+@rspack/binding-linux-s390x-gnu under the MIT license.
 @rspack/binding-linux-x64-gnu under the MIT license.
 @rspack/binding-linux-x64-musl under the MIT license.
 @rspack/binding-wasm32-wasi under the MIT license.
@@ -882,6 +886,7 @@ aws-lambda-powertools under the MIT-0 license.
 AWSSDK under the Apache-2.0 license.
 aws_common under the Apache-2.0 license.
 aws_ros2_common under the Apache-2.0 license.
+baseline-browser-mapping under the Apache-2.0 license.
 body-parser under the MIT license.
 bokeh under the BSD 3-Clause.
 boto3 under the Apache-2.0 license.
@@ -922,6 +927,7 @@ h264_encoder_core under the Apache-2.0 license.
 h264_video_encoder under the Apache-2.0 license.
 http-errors under the MIT license.
 http-proxy-middleware under the MIT license.
+https-proxy-agent under the MIT license.
 i18n-iso-countries under the MIT license.
 icss-utils under the ISC license.
 image_transport under the BSD license.
@@ -977,6 +983,7 @@ range-parser under the MIT license.
 raw-body under the MIT license.
 rclcpp license under the Apache-2.0 license.
 redis under the MIT license.
+resolve.exports under the MIT license.
 rmw under the Apache-2.0 license.
 rmw_implementation under the Apache-2.0 license.
 rollup-plugin-typescript2 under the MIT license.
@@ -999,6 +1006,7 @@ tensorflow under the Apache-2.0 license.
 tensorflow-probability under the Apache-2.0 license.
 tf_keras under the Apache-2.0 license.
 toidentifier under the MIT license.
+tree-kill under the MIT license.
 type-is under the MIT license.
 undici under the MIT license.
 unpipe under the MIT license.
