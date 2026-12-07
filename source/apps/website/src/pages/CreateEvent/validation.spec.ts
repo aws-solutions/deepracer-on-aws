@@ -6,10 +6,17 @@ import { describe, expect, it } from 'vitest';
 
 import { CREATE_EVENT_DEFAULTS, createEventValidationSchema, CreateEventFormValues } from './validation';
 
+/** A date 30 days from now (YYYY-MM-DD, local time): create mode refuses past event dates. */
+const futureDate = (() => {
+  const date = new Date();
+  date.setDate(date.getDate() + 30);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+})();
+
 const validForm: CreateEventFormValues = {
   name: 'My Race',
   eventType: EventType.AWS_SUMMIT,
-  eventDate: '2026-12-01',
+  eventDate: futureDate,
   countryCode: 'US',
   sponsor: '',
   raceFormat: RaceFormat.BEST_LAP,

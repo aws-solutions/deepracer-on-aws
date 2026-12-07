@@ -38,6 +38,13 @@ vi.mock('react-router-dom', async () => {
 
 // Admin authorization is enforced at the route level by <RequiresAdmin> (covered by its
 // own spec), so this page renders its form directly without gating on group membership.
+/** A date 30 days from now, as typed into the date input (YYYY/MM/DD): past event dates are refused. */
+const futureDateInput = (() => {
+  const date = new Date();
+  date.setDate(date.getDate() + 30);
+  return `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`;
+})();
+
 describe('<CreateEvent />', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -177,7 +184,7 @@ describe('<CreateEvent />', () => {
       eventTypeSelect?.selectOptionByValue(EventType.AWS_SUMMIT);
 
       fireEvent.change(screen.getByPlaceholderText(i18n.t('events:form.fields.eventDate.placeholder')), {
-        target: { value: '2026/12/01' },
+        target: { value: futureDateInput },
       });
 
       const countrySelect = wrapper.findSelect('[data-testid="select-country-code"]');

@@ -29,6 +29,9 @@ export default mergeConfig(
     plugins: [react(), nxViteTsPaths()],
 
     build: {
+      // Vite 6's default targets with Safari 15 instead of 14: esbuild 0.27 and later cannot lower
+      // destructuring for Safari 14, whose implementation has a bug, and the build fails on it.
+      target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari15'],
       outDir: 'dist',
       emptyOutDir: true,
       reportCompressedSize: true,
