@@ -12,10 +12,10 @@ import TextFilter from '@cloudscape-design/components/text-filter';
 import { Model, ModelSource, ModelStatus } from '@deepracer-indy/typescript-client';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import { PageId } from '#constants/pages';
 import { useAppDispatch } from '#hooks/useAppDispatch';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { LIST_MODELS_POLLING_INTERVAL_TIME } from '#pages/ModelDetails/constants.js';
 import { useDeleteModelMutation, useListModelsQuery } from '#services/deepRacer/modelsApi.js';
 import { useGetProfileQuery } from '#services/deepRacer/profileApi.js';
@@ -27,7 +27,7 @@ import { createCloneModelFormValues } from './utils';
 
 const Models = () => {
   const { t } = useTranslation('models');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const dispatch = useAppDispatch();
   const modelIdStatusMapRef = useRef<Map<string, ModelStatus>>(new Map());
   const [pollingInterval, setPollingInterval] = useState(0);

@@ -4,13 +4,14 @@
 import Spinner from '@cloudscape-design/components/spinner';
 import { getCurrentUser } from 'aws-amplify/auth';
 import { useEffect, useState } from 'react';
-import { useNavigate, Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { getPath } from '#utils/pageUtils.js';
 
 const RequiresAuth = () => {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const location = useLocation();
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {

@@ -14,10 +14,11 @@ import StatusIndicator from '@cloudscape-design/components/status-indicator';
 import { CarType, Device, DeviceColor, DeviceStatus, DeviceType, UserGroups } from '@deepracer-indy/typescript-client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import { PageId } from '#constants/pages';
 import { useAppDispatch } from '#hooks/useAppDispatch';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { useDeviceMqtt, type DeviceMqttEvent } from '#hooks/useDeviceMqtt.js';
 import {
   useChangeDeviceColorMutation,
@@ -52,7 +53,7 @@ const STATUS_TYPE_MAP: Partial<Record<DeviceStatus, 'success' | 'error' | 'in-pr
 
 const DeviceDetail = () => {
   const { t } = useTranslation('devices');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { instanceId } = useParams<{ instanceId: string }>();
   const dispatch = useAppDispatch();
 

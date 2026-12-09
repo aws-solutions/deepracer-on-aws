@@ -13,10 +13,10 @@ import { Leaderboard, LiveEventStatus } from '@deepracer-indy/typescript-client'
 import humanizeDuration from 'humanize-duration';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import TableEmptyState from '#components/TableEmptyState';
 import { PageId } from '#constants/pages';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index.js';
 import { getPath } from '#utils/pageUtils';
 
@@ -67,7 +67,7 @@ const getRaceStatus = (leaderboard: Leaderboard) =>
 
 export const useManageRacesTableConfig = (leaderboards: Leaderboard[]) => {
   const { t } = useTranslation('leaderboards');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const pageSizeOptions: CollectionPreferencesProps.PageSizeOption[] = [
     { value: 10, label: t('table.collectionPreferences.pageSizeOptionsLabel', { count: 10 }) },

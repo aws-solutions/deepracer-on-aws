@@ -9,10 +9,10 @@ import Input from '@cloudscape-design/components/input';
 import SpaceBetween from '@cloudscape-design/components/space-between';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import { PageId } from '#constants/pages.js';
 import { useAppDispatch } from '#hooks/useAppDispatch.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { useImportPhysicalModelMutation } from '#services/deepRacer/modelsApi.js';
 import { useGetProfileQuery } from '#services/deepRacer/profileApi.js';
 import { uploadPhysicalModelArchive } from '#services/deepRacer/uploadUtils.js';
@@ -24,7 +24,7 @@ import { FileUploadZone } from './components/FileUploadZone.js';
 import { MAX_ARCHIVE_SIZE } from './constants.js';
 
 const ImportPhysicalModel = () => {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation('importPhysicalModel');
   const dispatch = useAppDispatch();
 

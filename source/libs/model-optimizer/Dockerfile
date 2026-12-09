@@ -18,6 +18,8 @@ RUN microdnf update -y --releasever=latest \
     curl-minimal \
     libxml2 \
     krb5-libs \
+    sqlite-libs \
+    gpgme \
     && microdnf clean all
 
 # Set up the program in the image

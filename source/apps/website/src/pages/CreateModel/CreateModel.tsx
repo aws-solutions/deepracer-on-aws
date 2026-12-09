@@ -6,9 +6,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { useCreateModelMutation } from '#services/deepRacer/modelsApi.js';
 import { getPath } from '#utils/pageUtils.js';
 
@@ -24,7 +25,7 @@ import { createModelValidationSchema } from './validation';
 
 const CreateModel = () => {
   const { state } = useLocation();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation('createModel');
 
   const [activeStepIndex, setActiveStepIndex] = useState(0);

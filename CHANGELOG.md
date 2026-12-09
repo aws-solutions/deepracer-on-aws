@@ -5,11 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.5] - 2026-12-09
+
+### Changed
+
+- Upgraded the console to React Router v7.
+
+### Security
+
+- Update dependencies to mitigate [CVE-2026-119586](https://nvd.nist.gov/vuln/detail/CVE-2026-119586), [CVE-2026-129975](https://nvd.nist.gov/vuln/detail/CVE-2026-129975), [CVE-2026-137197](https://nvd.nist.gov/vuln/detail/CVE-2026-137197) and [CVE-2026-139998](https://nvd.nist.gov/vuln/detail/CVE-2026-139998).
+
 ## [1.4.4] - 2026-12-07
 
 ### Security
 
 - Update dependencies, including axios, esbuild, aws-cdk-lib, lodash, cross-spawn, brace-expansion, js-yaml and fast-xml-parser, to mitigate critical and high severity vulnerabilities.
+
+### Fixed
+
+- Fixed the event creation unit tests failing on every build after 2026-12-01: they used a fixed event date that is now in the past, and event dates must be today or later. The tests now use a date 30 days ahead.
 
 ## [1.4.3] - 2026-11-24
 

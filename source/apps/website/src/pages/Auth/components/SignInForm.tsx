@@ -11,13 +11,14 @@ import { signIn } from 'aws-amplify/auth';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import * as Yup from 'yup';
 
 import InputField from '#components/FormFields/InputField/InputField.js';
 import { AuthState, SignInValues } from '#constants/auth.js';
 import { PageId } from '#constants/pages.js';
 import { useAppDispatch } from '#hooks/useAppDispatch.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index.js';
 import { useGetProfileQuery } from '#services/deepRacer/profileApi';
 import { displayErrorNotification } from '#store/notifications/notificationsSlice.js';
@@ -34,7 +35,7 @@ const initialAuthValues: SignInValues = {
 };
 const SignInForm = () => {
   const { t } = useTranslation('auth');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const dispatch = useAppDispatch();
   const { state } = useLocation();
   const { refetch } = useGetProfileQuery();

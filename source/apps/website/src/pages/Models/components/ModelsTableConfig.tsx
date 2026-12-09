@@ -12,10 +12,10 @@ import { TableProps } from '@cloudscape-design/components/table';
 import { CameraSensor, LidarSensor, Model, ModelSource } from '@deepracer-indy/typescript-client';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import TableEmptyState from '#components/TableEmptyState';
 import { PageId } from '#constants/pages';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index.js';
 import { getPath } from '#utils/pageUtils';
 
@@ -46,7 +46,7 @@ const convertSensorToString = (sensor: CameraSensor | LidarSensor) => {
 
 export const useModelsTableConfig = (models: Model[]) => {
   const { t } = useTranslation('models');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const pageSizeOptions: CollectionPreferencesProps.PageSizeOption[] = [
     { value: 10, label: t('table.collectionPreferences.pageSizeOptionsLabel', { count: 10 }) },

@@ -6,10 +6,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useRef, useState } from 'react';
 import { type Resolver, type SubmitHandler, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import { PageId } from '#constants/pages';
 import { useAppDispatch } from '#hooks/useAppDispatch';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { CreateEventTracks } from '#pages/EventDetail/components/EventTracks';
 import { AddTrackFormValues } from '#pages/EventDetail/components/EventTracks/components/validation.js';
 import { useAddTrackToEventMutation, useCreateEventMutation } from '#services/deepRacer/eventsApi';
@@ -33,7 +33,7 @@ import { CREATE_EVENT_DEFAULTS, createEventValidationSchema, CreateEventFormValu
  */
 const CreateEvent = () => {
   const { t } = useTranslation('events');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const dispatch = useAppDispatch();
 
   const [createEvent, { isLoading: isCreating }] = useCreateEventMutation();

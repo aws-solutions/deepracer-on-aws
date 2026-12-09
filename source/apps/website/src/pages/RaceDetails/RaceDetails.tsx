@@ -15,11 +15,12 @@ import { UserGroups } from '@deepracer-indy/typescript-client';
 import { skipToken } from '@reduxjs/toolkit/query/react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import RaceOverview from '#components/RaceOverview';
 import { PageId } from '#constants/pages.js';
 import { useAppDispatch } from '#hooks/useAppDispatch.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import {
   useDeleteLeaderboardMutation,
   useGetLeaderboardQuery,
@@ -39,7 +40,7 @@ import { isDeleteDisabled, isEditDisabled, isEnterRaceDisabled } from './raceDet
 const RaceDetails = () => {
   const { t } = useTranslation('raceDetails');
   const { leaderboardId = '' } = useParams();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const dispatch = useAppDispatch();
   const {
     data: rankings = [],

@@ -3,10 +3,10 @@
 
 import { Box, Button } from '@cloudscape-design/components';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import drLogoImage from '#assets/images/crashCourseGuide/drl.png';
 import { PageId } from '#constants/pages';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index';
 import { getPath } from '#utils/pageUtils';
 
@@ -21,7 +21,7 @@ const STEPS = [
 
 const FinalSlide = ({ setIsVisible }: { setIsVisible: (visible: boolean) => void }) => {
   const { t } = useTranslation('getStarted');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const clickCreateCTA = () => {
     setIsVisible(false);
     navigate(getPath(PageId.CREATE_MODEL));

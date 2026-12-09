@@ -17,11 +17,12 @@ import {
 } from '@deepracer-indy/typescript-client';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import CheckpointSelection from '#components/CheckpointSelection';
 import RaceOverview from '#components/RaceOverview';
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { useGetLeaderboardQuery, useListLiveQueueItemsQuery } from '#services/deepRacer/leaderboardsApi.js';
 import { useGetModelQuery, useListModelsQuery } from '#services/deepRacer/modelsApi.js';
 import { useCreateSubmissionMutation } from '#services/deepRacer/submissionsApi.js';
@@ -29,7 +30,7 @@ import { getPath } from '#utils/pageUtils.js';
 
 const EnterRace = () => {
   const { leaderboardId = '' } = useParams();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation('enterRace');
   const [selectedModel, setSelectedModel] = useState<null | SelectProps.Option>(null);
   const [checkpoint, setCheckpoint] = useState<CheckpointSelectionValue>(CheckpointSelectionValue.BEST);
