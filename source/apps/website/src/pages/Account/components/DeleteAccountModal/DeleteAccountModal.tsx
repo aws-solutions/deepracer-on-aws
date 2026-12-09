@@ -10,12 +10,12 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { deleteUser } from 'aws-amplify/auth';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import * as Yup from 'yup';
 
 import InputField from '#components/FormFields/InputField';
 import { PageId } from '#constants/pages.js';
 import { VALID_DELETE_ACCOUNT_PATTERN } from '#constants/validation';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { getPath } from '#utils/pageUtils.js';
 
 interface DeleteAccountModalProps {
@@ -29,7 +29,7 @@ interface DeleteAccountModalProps {
 const DeleteAccountModal = ({ isOpen, setIsOpen }: DeleteAccountModalProps) => {
   const { t } = useTranslation('account');
   const initialValues = { Text: '' };
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const validationSchema = Yup.object().shape({
     Text: Yup.string()

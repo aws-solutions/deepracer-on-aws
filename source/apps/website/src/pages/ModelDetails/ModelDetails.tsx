@@ -19,10 +19,11 @@ import { Evaluation, ModelSource, ModelStatus, AssetType, Model } from '@deeprac
 import { skipToken } from '@reduxjs/toolkit/query/react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 
 import { PageId } from '#constants/pages';
 import { useAppDispatch } from '#hooks/useAppDispatch';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { createCloneModelFormValues } from '#pages/Models/utils';
 import { useGetEvaluationQuery, useListEvaluationsQuery } from '#services/deepRacer/evaluationsApi';
 import {
@@ -74,7 +75,7 @@ const getStatusIndicatorType = (status: ModelStatus) => {
 const ModelDetails = () => {
   const location = useLocation();
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation('modelDetails');
   const { t: tCommon } = useTranslation('common', { keyPrefix: 'modelStatus' });
   const [activeTabId, setActiveTabId] = useState(location.state?.activeTabId ?? 'training');

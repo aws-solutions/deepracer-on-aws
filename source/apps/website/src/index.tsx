@@ -140,7 +140,7 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root') as HTMLElement).render(
   <StrictMode>
     <StoreProvider store={store}>
-      <RouterProvider future={{ v7_startTransition: true }} router={router} />
+      <RouterProvider router={router} />
     </StoreProvider>
   </StrictMode>,
 );

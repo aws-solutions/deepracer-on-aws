@@ -9,10 +9,10 @@ import { TableProps } from '@cloudscape-design/components/table';
 import { Event } from '@deepracer-indy/typescript-client';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import TableEmptyState from '#components/TableEmptyState';
 import { PageId } from '#constants/pages';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { countryCodeToFlagEmoji } from '#utils/flagUtil.js';
 import { getPath } from '#utils/pageUtils.js';
 
@@ -21,7 +21,7 @@ import { EVENT_STATUS_COLOR_OVERRIDE_MAP, EVENT_STATUS_TYPE_MAP } from '../../Ev
 
 export const useEventsTableConfig = (events: Event[]) => {
   const { t } = useTranslation('events');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const [preferences, setPreferences] = useState<CollectionPreferencesProps.Preferences>({
     pageSize: DEFAULT_PAGE_SIZE,
     contentDisplay: DEFAULT_COLUMN_DISPLAY,

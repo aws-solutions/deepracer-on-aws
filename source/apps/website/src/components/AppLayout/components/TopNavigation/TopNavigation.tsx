@@ -6,7 +6,9 @@ import { EventStatus } from '@deepracer-indy/typescript-client';
 import { signOut } from 'aws-amplify/auth';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+
+import { useAppNavigate } from '#hooks/useAppNavigate';
 
 import { PageId, pages } from '../../../../constants/pages.js';
 import { useAppDispatch } from '../../../../hooks/useAppDispatch.js';
@@ -23,7 +25,7 @@ import './styles.css';
 const TopNavigation = () => {
   const { t } = useTranslation('common');
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { pathname, state } = useLocation();
   const [userEmail, setUserEmail] = useState<string | undefined>(undefined);
   const [isEventAndTrackModalVisible, setIsEventAndTrackModalVisible] = useState(false);

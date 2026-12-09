@@ -68,14 +68,20 @@ export const getPageDetailsByPathname = (pathname: string) => {
  */
 export function getPath<PID extends PageId, P extends (typeof pages)[PID]['path']>(
   pageId: PID,
-  ...params: PathParam<P> extends never ? [] : [{ [Key in PathParam<P>]: string }]
+  ...params: RouteParam<P> extends never ? [] : [{ [Key in RouteParam<P>]: string }]
 ): string;
 export function getPath<PID extends PageId, P extends (typeof pages)[PID]['path']>(
   pageId: PID,
-  params?: { [Key in PathParam<P>]: string },
+  params?: { [Key in RouteParam<P>]: string },
 ) {
-  return generatePath(pages[pageId].path as P, params);
+  return generatePath(pages[pageId].path as P, params as Parameters<typeof generatePath<P>>[1]);
 }
+
+/**
+ * The parameter names of a route path. Distributes over a union of paths (a `PageId` union), as
+ * react-router 6's `PathParam` did; react-router 7's resolves a union to its common keys only.
+ */
+type RouteParam<P extends string> = P extends string ? PathParam<P> : never;
 
 /**
  * Returns the base path of the current page to be used as the `activeHref` in SideNavigation.

@@ -6,9 +6,9 @@ import Link from '@cloudscape-design/components/link';
 import Popover from '@cloudscape-design/components/popover';
 import { EventStatus } from '@deepracer-indy/typescript-client';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { useTimekeepingContext } from '#hooks/useTimekeepingContext.js';
 import { getPath } from '#utils/pageUtils.js';
 
@@ -21,7 +21,7 @@ interface TimekeeperLinkCellProps {
 
 export const TimekeeperLinkCell = ({ eventId, leaderboardId, linkText, eventStatus }: TimekeeperLinkCellProps) => {
   const { t } = useTranslation('events');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { setEventAndTrack } = useTimekeepingContext();
   const path = getPath(PageId.TIMEKEEPING);
 

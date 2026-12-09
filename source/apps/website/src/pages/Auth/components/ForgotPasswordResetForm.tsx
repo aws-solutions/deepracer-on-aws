@@ -10,13 +10,14 @@ import { confirmResetPassword } from 'aws-amplify/auth';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import * as Yup from 'yup';
 
 import InputField from '#components/FormFields/InputField/InputField.js';
 import { PageId } from '#constants/pages.js';
 import { PASSWORD_REGEX } from '#constants/validation.js';
 import { useAppDispatch } from '#hooks/useAppDispatch.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index.js';
 import { displayErrorNotification, displaySuccessNotification } from '#store/notifications/notificationsSlice.js';
 import { getPath } from '#utils/pageUtils.js';
@@ -41,7 +42,7 @@ const authValidationSchema = Yup.object().shape({
 });
 const ForgotPasswordResetForm = () => {
   const { t } = useTranslation('auth');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { state } = useLocation();
   const [showPassword, setShowPassword] = useState(false);
   const [isResetting, setIsResetting] = useState(false);

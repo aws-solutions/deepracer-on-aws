@@ -5,9 +5,10 @@ import CloudscapeSideNavigation, { SideNavigationProps } from '@cloudscape-desig
 import { UserGroups } from '@deepracer-indy/typescript-client';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { getUserGroups } from '#utils/authUtils.js';
 import { getPageBasePath, getPath } from '#utils/pageUtils.js';
 
@@ -22,7 +23,7 @@ import VersionAlert from '../VersionAlert/VersionAlert.js';
 
 const SideNavigation = () => {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation(['common', 'navigation']);
 
   const [userGroups, setUserGroups] = useState<UserGroups[]>([]);

@@ -11,7 +11,6 @@ import { signUp } from 'aws-amplify/auth';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import * as Yup from 'yup';
 
 import InputField from '#components/FormFields/InputField/InputField';
@@ -19,6 +18,7 @@ import { AuthValues } from '#constants/auth';
 import { PageId } from '#constants/pages';
 import { PASSWORD_REGEX } from '#constants/validation';
 import { useAppDispatch } from '#hooks/useAppDispatch';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index.js';
 import { displayErrorNotification } from '#store/notifications/notificationsSlice';
 import { getPath } from '#utils/pageUtils';
@@ -46,7 +46,7 @@ const initialAuthValues: AuthValues = {
 
 const SignUpForm = () => {
   const { t } = useTranslation('auth');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const dispatch = useAppDispatch();
   const { control, handleSubmit } = useForm<AuthValues>({
     values: initialAuthValues,

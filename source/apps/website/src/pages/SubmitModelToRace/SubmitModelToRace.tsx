@@ -18,10 +18,11 @@ import {
 } from '@deepracer-indy/typescript-client';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import CheckpointSelection from '#components/CheckpointSelection';
 import { PageId } from '#constants/pages';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { useListLeaderboardsQuery } from '#services/deepRacer/leaderboardsApi';
 import { useGetModelQuery } from '#services/deepRacer/modelsApi';
 import { useCreateSubmissionMutation } from '#services/deepRacer/submissionsApi';
@@ -30,7 +31,7 @@ import { getPath } from '#utils/pageUtils';
 
 const SubmitModelToRace = () => {
   const { modelId = '' } = useParams();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation('submitModelToRace');
   const { t: tCommon } = useTranslation('common', { keyPrefix: 'modelStatus' });
   const [selectedRace, setSelectedRace] = useState<null | SelectProps.Option>(null);

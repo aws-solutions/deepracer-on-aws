@@ -3,14 +3,16 @@
 
 import Box from '@cloudscape-design/components/box';
 import BreadcrumbGroup from '@cloudscape-design/components/breadcrumb-group';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+
+import { useAppNavigate } from '#hooks/useAppNavigate';
 
 import { useBreadcrumbs } from './useBreadcrumbs';
 import { getPageDetailsByPathname } from '../../../../utils/pageUtils.js';
 
 const Breadcrumbs = () => {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const breadcrumbs = useBreadcrumbs(getPageDetailsByPathname(pathname));
 

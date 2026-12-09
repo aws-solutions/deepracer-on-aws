@@ -9,9 +9,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
 
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { FolderUpload } from '#pages/ImportModel/components/FolderUpload';
 import { ModelInfo } from '#pages/ImportModel/components/ModelInfo';
 import { MAX_FOLDER_SIZE, REQUIRED_FILES_FOR_IMPORT } from '#pages/ImportModel/constants';
@@ -32,7 +32,7 @@ const initialFormValues: ImportModelFormValues = {
 };
 
 const ImportModel = () => {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const { t } = useTranslation('importModel');
   const [importModel, { isLoading: isImportModelLoading }] = useImportModelMutation();
   const [selectedFolder, setSelectedFolder] = useState<string>('');

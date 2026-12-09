@@ -23,7 +23,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useEffect, useState } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import * as Yup from 'yup';
 
 import fixedObjectPositionsImage from '#assets/images/fixedObjectPositions.png';
@@ -36,6 +36,7 @@ import TrackSelection from '#components/TrackSelection';
 import { PageId } from '#constants/pages';
 import { DEFAULT_OBJECT_POSITIONS, TRACKS } from '#constants/tracks';
 import { RESOURCE_NAME_MAX_LENGTH, RESOURCE_NAME_REGEX } from '#constants/validation';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import i18n from '#i18n/index';
 import { useCreateEvaluationMutation } from '#services/deepRacer/evaluationsApi';
 import { useGetModelQuery } from '#services/deepRacer/modelsApi';
@@ -125,7 +126,7 @@ const CreateEvaluation = () => {
   const [createEvaluation, { isLoading: isCreateEvaluationLoading }] = useCreateEvaluationMutation();
   const [isRandomizedLocation, setIsRandomizedLocation] = useState(false);
   const [shouldNavigateAfterRefresh, setShouldNavigateAfterRefresh] = useState(false);
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   // Monitor model state to detect when cache invalidation completes, to allow navigation to the details page
   const { data: model, isFetching: isModelFetching } = useGetModelQuery({ modelId });

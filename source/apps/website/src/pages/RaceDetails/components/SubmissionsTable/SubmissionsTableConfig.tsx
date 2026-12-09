@@ -12,11 +12,11 @@ import { TableProps } from '@cloudscape-design/components/table';
 import { CheckpointSelection, JobStatus, Leaderboard, Submission } from '@deepracer-indy/typescript-client';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import JobStatusIndicator from '#components/JobStatusIndicator';
 import TableEmptyState from '#components/TableEmptyState';
 import { PageId } from '#constants/pages.js';
+import { useAppNavigate } from '#hooks/useAppNavigate';
 import { millisToMinutesAndSeconds } from '#utils/dateTimeUtils.js';
 import { getPath } from '#utils/pageUtils.js';
 
@@ -39,7 +39,7 @@ export const useSubmissionsTableConfig = (
 ) => {
   const { t } = useTranslation('raceDetails');
   const { t: tCommon } = useTranslation('common');
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const [selectedVideo, setSelectedVideo] = useState<SelectedVideo | null>(null);
   const handleVideoDownload = useVideoDownload();
 
