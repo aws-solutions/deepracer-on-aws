@@ -4,7 +4,6 @@ import { configureStore } from '@reduxjs/toolkit';
 import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
 import { Provider } from 'react-redux';
-import { MemoryRouter } from 'react-router-dom';
 
 import { modelsApi } from '#services/deepRacer/modelsApi';
 import notificationsSlice from '#store/notifications/notificationsSlice';
@@ -28,9 +27,7 @@ const meta = {
   decorators: [
     (Story) => (
       <Provider store={store}>
-        <MemoryRouter>
-          <Story />
-        </MemoryRouter>
+        <Story />
       </Provider>
     ),
   ],

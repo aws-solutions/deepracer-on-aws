@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.6] - 2026-12-14
+
+### Security
+
+- Update dependencies to mitigate [CVE-2026-44842](https://nvd.nist.gov/vuln/detail/CVE-2026-44842).
+
+### Fixed
+
+- Fixed the console's local development server and Storybook failing to start.
+- Fixed Storybook stories failing to load.
+
 ## [1.4.5] - 2026-12-09
 
 ### Changed
