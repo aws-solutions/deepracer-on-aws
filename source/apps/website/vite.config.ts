@@ -8,6 +8,12 @@ import { defineConfig, mergeConfig, type UserConfig } from 'vite';
 
 import sharedConfig from '../../vitest.config';
 
+// Vite 6's default targets with Safari 15 instead of 14: esbuild 0.27 and later cannot lower
+// destructuring for Safari 14, whose implementation has a bug, and the build fails on it. Dependency
+// pre-bundling for `vite` and Storybook dev ignores `build.target` and has its own copy of Vite's
+// defaults, so it is given the same targets here, or it fails the same way.
+const BROWSER_TARGETS = ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari15'];
+
 // https://vitejs.dev/config/
 export default mergeConfig(
   sharedConfig as UserConfig,
@@ -28,10 +34,14 @@ export default mergeConfig(
 
     plugins: [react(), nxViteTsPaths()],
 
+    optimizeDeps: {
+      esbuildOptions: {
+        target: BROWSER_TARGETS,
+      },
+    },
+
     build: {
-      // Vite 6's default targets with Safari 15 instead of 14: esbuild 0.27 and later cannot lower
-      // destructuring for Safari 14, whose implementation has a bug, and the build fails on it.
-      target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari15'],
+      target: BROWSER_TARGETS,
       outDir: 'dist',
       emptyOutDir: true,
       reportCompressedSize: true,
