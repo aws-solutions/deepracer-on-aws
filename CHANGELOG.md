@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.8] - 2026-12-29
+
+### Security
+
+- Update dependencies to mitigate [CVE-2026-133245](https://nvd.nist.gov/vuln/detail/CVE-2026-133245), [CVE-2026-139876](https://nvd.nist.gov/vuln/detail/CVE-2026-139876), [CVE-2026-145165](https://nvd.nist.gov/vuln/detail/CVE-2026-145165), [CVE-2026-111483](https://nvd.nist.gov/vuln/detail/CVE-2026-111483), [CVE-2026-111484](https://nvd.nist.gov/vuln/detail/CVE-2026-111484), [CVE-2026-111878](https://nvd.nist.gov/vuln/detail/CVE-2026-111878), [CVE-2026-111950](https://nvd.nist.gov/vuln/detail/CVE-2026-111950), [CVE-2026-111951](https://nvd.nist.gov/vuln/detail/CVE-2026-111951), [CVE-2026-111952](https://nvd.nist.gov/vuln/detail/CVE-2026-111952), [CVE-2026-111953](https://nvd.nist.gov/vuln/detail/CVE-2026-111953), [CVE-2026-111954](https://nvd.nist.gov/vuln/detail/CVE-2026-111954), [CVE-2026-115528](https://nvd.nist.gov/vuln/detail/CVE-2026-115528), [CVE-2026-115529](https://nvd.nist.gov/vuln/detail/CVE-2026-115529), [CVE-2026-124332](https://nvd.nist.gov/vuln/detail/CVE-2026-124332), [CVE-2026-124334](https://nvd.nist.gov/vuln/detail/CVE-2026-124334), [CVE-2026-124335](https://nvd.nist.gov/vuln/detail/CVE-2026-124335), [CVE-2026-125700](https://nvd.nist.gov/vuln/detail/CVE-2026-125700) and [CVE-2026-125701](https://nvd.nist.gov/vuln/detail/CVE-2026-125701).
+
+### Changed
+
+- Upgraded Nx to 23.3.3 and ESLint to 9, and moved the ESLint configuration to flat config (`eslint.config.mjs`).
+
 ## [1.4.7] - 2026-12-22
 
 ### Security

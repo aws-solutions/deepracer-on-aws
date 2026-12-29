@@ -314,7 +314,7 @@ const PublicLeaderboard = () => {
   }
 
   const isLive = connectionStatus === ConnectionStatus.CONNECTED;
-  const isRacing = overlay !== null && overlay.raceStatus === 'RACE_IN_PROGRESS';
+  const isRacing = overlay?.raceStatus === 'RACE_IN_PROGRESS';
   const connectingLabel = connectionStatus === ConnectionStatus.CONNECTING ? 'Connecting…' : 'Offline';
   const connectionLabel = isLive ? 'Live' : connectingLabel;
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-empty-interface */
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 import type { CustomMatcher } from 'aws-sdk-client-mock-vitest';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import 'vitest';
