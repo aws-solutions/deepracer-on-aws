@@ -34,6 +34,18 @@ vi.mock('#utils/authUtils.js', () => ({
 describe('<TopNavigation />', () => {
   beforeEach(() => {
     localStorage.clear();
+
+    // The test DOM has no layout, so it reports a width of "auto", which the top navigation cannot measure and so
+    // collapses every utility into its menu. An empty width is how it recognises an unmeasured page and keeps the
+    // full layout.
+    const getComputedStyle = window.getComputedStyle.bind(window);
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudoElement) => {
+      const style = getComputedStyle(element, pseudoElement);
+      if (style.width === 'auto') {
+        Object.defineProperty(style, 'width', { value: '' });
+      }
+      return style;
+    });
   });
 
   it('does not show Timekeeping context utilities on non-Timekeeping pages', () => {

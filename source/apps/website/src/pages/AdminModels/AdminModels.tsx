@@ -66,7 +66,7 @@ const AdminModels = () => {
     (prev: AdminModelExtended[]): AdminModelExtended[] =>
       prev
         .map((s) => models.find((m) => m.modelId === s.modelId))
-        .filter((m): m is AdminModelExtended => m !== undefined && m.status === ModelStatus.READY),
+        .filter((m): m is AdminModelExtended => m?.status === ModelStatus.READY),
     [models],
   );
 

@@ -50,3 +50,4 @@ cdk.out
 storybook-static
 
 vite.config.*.timestamp*
+.nx/migrate-runs

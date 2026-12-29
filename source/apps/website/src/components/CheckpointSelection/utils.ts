@@ -22,7 +22,7 @@ export const getCheckpointTileItems = (
   checkpoints: ModelCheckpoints | undefined,
 ): TilesProps.TilesDefinition[] => {
   const { best, last } = checkpoints ?? {};
-  const isSameCheckpoint = best !== undefined && last !== undefined && best.iteration === last.iteration;
+  const isSameCheckpoint = best !== undefined && best.iteration === last?.iteration;
   // When both name one checkpoint, as in a model uploaded with community tooling, the completion figure
   // does not help choose and may be a placeholder, so only the iteration is shown.
   const showCompletion = !isSameCheckpoint;

@@ -4,7 +4,7 @@
 import { initialize, mswLoader, MswParameters } from 'msw-storybook-addon';
 
 declare module '@storybook/react' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-interface
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   export interface Parameters extends MswParameters {}
 }
 

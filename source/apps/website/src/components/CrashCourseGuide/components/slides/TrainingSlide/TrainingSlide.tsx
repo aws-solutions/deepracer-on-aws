@@ -450,7 +450,7 @@ const TrainingSlide = ({ subStep }: { subStep: number }) => {
                             row === -2 || row === 2 ? 'outer' : ''
                           } ${row === 0 && col === 0 ? 'start' : ''} ${subStep >= 2 ? 'colourify' : ''} ${
                             col === 9 ? 'finish' : ''
-                          } ${pathSoFar && pathSoFar[col] === row ? 'highlight' : ''}`}
+                          } ${pathSoFar?.[col] === row ? 'highlight' : ''}`}
                           style={{ transitionDelay: 50 + col * 40 + row * 20 + 'ms' }}
                         />
                         <text
